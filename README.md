@@ -45,27 +45,27 @@ sudo docker network create socket
 - Configure the `traefik/acme.json` file with the right permissions:
 
 ```bash
-chmod 600 traefik/acme.json
-chown $USER:$USER traefik/acme.json
+sudo chmod 600 traefik/acme.json
+sudo chown $USER:$USER traefik/acme.json
 ```
 
 - Download and prepare Moodle sources:
 
 ```bash
-rm moodle/src/.keep
-git clone -b MOODLE_405_STABLE https://github.com/moodle/moodle.git moodle/src
+sudo rm moodle/src/.keep
+sudo git clone -b MOODLE_405_STABLE https://github.com/moodle/moodle.git moodle/src
 ```
 
 4. Build the stack:
 
 ```bash
-docker compose build
+sudo docker compose build
 ```
 
 5. Launch the app:
 
 ```bash
-docker compose up -d
+sudo docker compose up -d
 ```
 
 6. Copy and activate the systemd service:
@@ -92,7 +92,7 @@ Uncomment the following lines in `docker-compose.yml` to let Traefik display deb
 Log into the MariaDB container:
 
 ```bash
-docker compose exec db mariadb -u moodle -p moodle
+sudo docker compose exec db mariadb -u moodle -p moodle
 ```
 
 ## Stats
@@ -100,7 +100,7 @@ docker compose exec db mariadb -u moodle -p moodle
 Real time stats:
 
 ```bash
-docker stats
+sudo docker stats
 ```
 
 Observe dockerd processes:
@@ -119,6 +119,6 @@ ps aux --sort=-%mem | head -20
 App & Traefik logs:
 
 ```bash
-docker compose logs -f moodle
-docker logs traefik
+sudo docker compose logs -f moodle
+sudo docker logs traefik
 ```
